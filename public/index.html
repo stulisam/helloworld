@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>债券发行信息查询</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>债券发行信息查询</h1>
+        <p>通过本机服务转发查询。浏览器不会持有登录 Cookie。</p>
+      </header>
+
+      <div id="cookieBanner" class="banner hidden" role="status"></div>
+
+      <form id="queryForm">
+        <label>
+          开始日期
+          <input type="date" name="beginDate" value="2026-12-22" required />
+        </label>
+        <label>
+          结束日期
+          <input type="date" name="endDate" value="2026-12-22" required />
+        </label>
+        <label>
+          页码
+          <input type="number" name="pageNo" min="1" value="1" required />
+        </label>
+        <label>
+          每页条数
+          <input type="number" name="pageSize" min="1" value="50" required />
+        </label>
+        <label class="wide">
+          关键词
+          <input type="text" name="keyword" placeholder="可选，多个关键词用空格或逗号分隔" />
+        </label>
+        <label class="wide">
+          其他筛选（JSON，可选）
+          <textarea name="extra" rows="4" placeholder='例如 {"bondType":[],"keywords":["示例"]}'></textarea>
+        </label>
+        <div class="actions">
+          <button type="submit" id="submitBtn">查询</button>
+        </div>
+      </form>
+
+      <section>
+        <h2>结果</h2>
+        <div id="errorBox" class="error hidden"></div>
+        <p id="summary" class="muted">尚未查询。</p>
+        <div class="table-wrap">
+          <table id="resultTable" class="hidden">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <details>
+          <summary>原始 JSON</summary>
+          <pre id="rawJson">{}</pre>
+        </details>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
